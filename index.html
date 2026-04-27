@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shubham Generator Services – DG Genset Experts, Gurugram</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96B;
+    --gold-dark: #A07830;
+    --black: #0A0A0A;
+    --black-mid: #111111;
+    --black-card: #181818;
+    --black-border: #2A2A2A;
+    --white: #F5F0E8;
+    --gray: #888;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 70px;
+    background: rgba(10,10,10,0.95);
+    border-bottom: 1px solid var(--black-border);
+    backdrop-filter: blur(10px);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 700;
+    color: var(--gold); letter-spacing: 0.5px; line-height: 1.1;
+  }
+  .nav-logo span { font-size: 11px; font-weight: 400; display: block; color: var(--gray); letter-spacing: 2px; }
+  .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--gray); text-decoration: none;
+    font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .login-btn {
+    background: transparent; border: 1px solid var(--gold);
+    color: var(--gold); padding: 8px 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .login-btn:hover { background: var(--gold); color: var(--black); }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: auto;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 50px 5% 50px;
+    position: relative; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.06) 0%, transparent 65%),
+                linear-gradient(180deg, #0a0a0a 0%, #111 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(201,168,76,0.3); padding: 7px 18px;
+    font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 28px;
+    background: rgba(201,168,76,0.05);
+    animation: fadeInDown 0.8s ease both;
+  }
+  .hero-badge::before { content: '⚡'; }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 7vw, 80px);
+    font-weight: 700; line-height: 1.05; color: var(--white);
+    animation: fadeInUp 0.9s 0.1s ease both;
+  }
+  h1 em {
+    color: var(--gold); font-style: normal;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    margin-top: 20px; font-size: 13px; color: var(--gray);
+    letter-spacing: 1px; max-width: 520px; line-height: 1.8;
+    animation: fadeInUp 1s 0.2s ease both;
+  }
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 52px;
+    animation: fadeInUp 1s 0.35s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px; font-weight: 700; color: var(--gold); line-height: 1;
+  }
+  .stat-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); margin-top: 4px; }
+  .stat-divider { width: 1px; background: var(--black-border); }
+  .hero-cta {
+    margin-top: 44px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+    animation: fadeInUp 1s 0.45s ease both;
+  }
+  .cta-primary {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: var(--black); padding: 15px 36px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700; font-size: 11px;
+    letter-spacing: 2px; text-transform: uppercase;
+    border: none; cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .cta-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+  .cta-secondary {
+    background: transparent; border: 1px solid var(--gold);
+    color: var(--gold); padding: 15px 36px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600; font-size: 11px;
+    letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; transition: all 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .cta-secondary:hover { background: rgba(201,168,76,0.1); }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 90px 5%; }
+  .section-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 4vw, 46px); font-weight: 700; line-height: 1.15; margin-bottom: 16px;
+  }
+  .section-desc { font-size: 13px; color: var(--gray); line-height: 1.9; max-width: 540px; }
+
+  /* ===== SERVICES ===== */
+  #services { background: var(--black-mid); }
+  .services-header { text-align: center; margin-bottom: 56px; }
+  .services-header .section-desc { margin: 0 auto; }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1px; border: 1px solid var(--black-border);
+  }
+  .service-card {
+    background: var(--black-card); padding: 36px 28px;
+    transition: background 0.3s; position: relative; overflow: hidden;
+  }
+  .service-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0); transition: transform 0.4s;
+  }
+  .service-card:hover { background: #1c1c1c; }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-icon {
+    width: 44px; height: 44px; border: 1px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 20px; color: var(--gold);
+  }
+  .service-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; margin-bottom: 10px; }
+  .service-desc { font-size: 12px; color: var(--gray); line-height: 1.8; }
+
+  /* ===== WHY US ===== */
+  #why { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .why-list { list-style: none; margin-top: 30px; }
+  .why-list li {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 18px 0; border-bottom: 1px solid var(--black-border);
+    font-size: 13px; line-height: 1.7;
+  }
+  .why-check { color: var(--gold); font-size: 14px; margin-top: 2px; flex-shrink: 0; }
+  .why-visual {
+    background: var(--black-card); border: 1px solid var(--black-border);
+    padding: 48px 40px; text-align: center; position: relative;
+  }
+  .why-visual::before {
+    content: ''; position: absolute; inset: 6px;
+    border: 1px solid rgba(201,168,76,0.15); pointer-events: none;
+  }
+  .why-big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 88px; font-weight: 700; color: var(--gold); line-height: 1; opacity: 0.9;
+  }
+  .why-big-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gray); margin-top: 8px; }
+  .why-divider { width: 40px; height: 1px; background: var(--gold); margin: 20px auto; }
+  .why-quote { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--white); line-height: 1.5; font-style: italic; }
+
+  /* ===== BRANDS ===== */
+  #brands { background: var(--black-mid); text-align: center; }
+  .brands-row {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0;
+    margin-top: 44px; border: 1px solid var(--black-border);
+  }
+  .brand-item {
+    padding: 24px 40px; border-right: 1px solid var(--black-border);
+    font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600;
+    color: var(--gray); transition: color 0.3s;
+  }
+  .brand-item:hover { color: var(--gold); }
+
+  /* ===== CONTACT ===== */
+  #contact { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .contact-form { display: flex; flex-direction: column; gap: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-field input, .form-field textarea {
+    width: 100%; background: var(--black-card);
+    border: 1px solid var(--black-border); color: var(--white);
+    font-family: 'Montserrat', sans-serif; font-size: 12px; padding: 12px 14px;
+    outline: none; transition: border-color 0.3s; resize: none;
+  }
+  .form-field input:focus, .form-field textarea:focus { border-color: var(--gold); }
+  .form-field textarea { height: 110px; }
+  .form-field input::placeholder, .form-field textarea::placeholder { color: #444; }
+  .submit-btn {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: var(--black); border: none; cursor: pointer; padding: 14px 32px;
+    font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 11px;
+    letter-spacing: 2px; text-transform: uppercase; align-self: flex-start;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .submit-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+  .contact-info { padding-top: 12px; }
+  .contact-info .section-desc { margin-bottom: 36px; }
+  .contact-detail { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 24px; }
+  .contact-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 14px;
+  }
+  .contact-text { font-size: 12px; line-height: 1.7; color: var(--gray); }
+  .contact-text strong { color: var(--white); display: block; margin-bottom: 2px; font-size: 13px; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #060606; border-top: 1px solid var(--black-border);
+    padding: 36px 5%; display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--gold); font-weight: 700; }
+  .footer-copy { font-size: 11px; color: #444; letter-spacing: 0.5px; }
+  .footer-line { color: var(--gold); }
+
+  /* ===== LOGIN MODAL ===== */
+  #login-overlay {
+    position: fixed; inset: 0; z-index: 9998;
+    background: rgba(0,0,0,0.9); display: none; align-items: center; justify-content: center;
+    backdrop-filter: blur(6px);
+  }
+  #login-overlay.active { display: flex; }
+  #login-box {
+    background: var(--black-card); border: 1px solid var(--gold);
+    width: 92%; max-width: 380px; padding: 44px 36px 36px; position: relative;
+    box-shadow: 0 0 60px rgba(201,168,76,0.15);
+    animation: slideUp 0.4s cubic-bezier(.16,1,.3,1);
+  }
+  #login-box::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .login-close { position: absolute; top: 14px; right: 18px; background: none; border: none; color: var(--gray); font-size: 20px; cursor: pointer; }
+  .login-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--gold); text-align: center; margin-bottom: 6px; }
+  .login-sub { font-size: 11px; color: var(--gray); text-align: center; letter-spacing: 1px; margin-bottom: 28px; }
+  .login-field { margin-bottom: 14px; }
+  .login-field input {
+    width: 100%; background: #111; border: 1px solid var(--black-border);
+    color: var(--white); font-family: 'Montserrat', sans-serif;
+    font-size: 13px; padding: 12px 14px; outline: none; transition: border-color 0.3s;
+  }
+  .login-field input:focus { border-color: var(--gold); }
+  .login-submit {
+    width: 100%; margin-top: 6px; padding: 14px;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: var(--black); border: none; cursor: pointer;
+    font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12px;
+    letter-spacing: 2px; text-transform: uppercase; transition: opacity 0.2s;
+  }
+  .login-submit:hover { opacity: 0.85; }
+  #login-error { color: #e55; font-size: 11px; text-align: center; margin-top: 10px; display: none; }
+
+  /* ===== LEADS PANEL ===== */
+  #leads-panel { display: none; padding: 90px 5%; background: var(--black-mid); }
+  #leads-panel.visible { display: block; }
+  .leads-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 36px; flex-wrap: wrap; gap: 16px;
+  }
+  .logout-btn {
+    background: transparent; border: 1px solid #e55; color: #e55; padding: 8px 18px;
+    font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 1.5px;
+    text-transform: uppercase; cursor: pointer; transition: all 0.2s;
+  }
+  .logout-btn:hover { background: rgba(229,85,85,0.1); }
+  .leads-table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th {
+    background: var(--black-card); padding: 14px 16px; text-align: left;
+    color: var(--gold); font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    border-bottom: 1px solid var(--black-border);
+  }
+  td { padding: 14px 16px; border-bottom: 1px solid var(--black-border); color: var(--gray); vertical-align: middle; }
+  tr:hover td { background: rgba(201,168,76,0.03); color: var(--white); }
+  .no-leads { text-align: center; padding: 48px; color: #444; font-size: 13px; }
+  .badge-new {
+    background: rgba(201,168,76,0.15); color: var(--gold); padding: 3px 8px;
+    font-size: 9px; letter-spacing: 1px; text-transform: uppercase;
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+
+  /* ===== WHATSAPP FLOAT ===== */
+  #wa-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+  }
+  .wa-tooltip {
+    background: var(--black-card); border: 1px solid var(--gold);
+    color: var(--white); font-size: 11px; letter-spacing: 0.5px;
+    padding: 7px 14px; white-space: nowrap;
+    opacity: 0; transform: translateX(10px);
+    transition: all 0.3s; pointer-events: none;
+  }
+  #wa-float:hover .wa-tooltip { opacity: 1; transform: translateX(0); }
+  .wa-btn {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: linear-gradient(135deg, #60ef90 0%, #25D366 50%, #1aab52 100%);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(37,211,102,0.5), 0 1px 4px rgba(0,0,0,0.2);
+    text-decoration: none;
+    animation: waPulse 2.5s infinite;
+    transition: transform 0.2s;
+  }
+  .wa-btn:hover { transform: scale(1.1); }
+  .call-strip {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    text-align: center; padding: 13px 5%;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px; font-weight: 600;
+    color: var(--black); letter-spacing: 0.5px;
+  }
+  .call-strip a { color: var(--black); text-decoration: none; font-weight: 700; }
+  .call-strip a:hover { text-decoration: underline; }
+  @keyframes waPulse {
+    0%, 100% { box-shadow: 0 4px 18px rgba(37,211,102,0.5), 0 1px 4px rgba(0,0,0,0.2); }
+    50% { box-shadow: 0 4px 30px rgba(37,211,102,0.75), 0 1px 6px rgba(0,0,0,0.2); }
+  }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ===== CLIENTS ===== */
+  #clients { background: var(--black); text-align: center; }
+  .clients-grid {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 20px; margin-top: 44px;
+  }
+  .client-card {
+    background: var(--black-card);
+    border: 1px solid var(--black-border);
+    padding: 28px 36px; min-width: 200px;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .client-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0); transition: transform 0.4s;
+  }
+  .client-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .client-card:hover::before { transform: scaleX(1); }
+  .client-icon { font-size: 30px; }
+  .client-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 600; color: var(--white);
+    text-align: center; line-height: 1.3;
+  }
+  .client-type {
+    font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--gray);
+  }
+  .clients-note {
+    margin-top: 36px; font-size: 12px; color: #555;
+    letter-spacing: 0.5px;
+  }
+  .clients-note span { color: var(--gold); }
+
+  /* ===== SALE & PURCHASE ===== */
+  #salepurchase { background: var(--black-mid); }
+  .sp-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+    align-items: start; margin-top: 56px;
+  }
+  .sp-column-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 700;
+    color: var(--gold); margin-bottom: 8px;
+  }
+  .sp-column-desc { font-size: 12px; color: var(--gray); line-height: 1.8; margin-bottom: 24px; }
+  .sp-list { list-style: none; margin-bottom: 28px; }
+  .sp-list li {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 0; border-bottom: 1px solid var(--black-border);
+    font-size: 12px; color: var(--gray); line-height: 1.7;
+  }
+  .sp-list li:last-child { border-bottom: none; }
+  .sp-dot { color: var(--gold); flex-shrink: 0; margin-top: 3px; }
+  .sp-cta {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: var(--black); padding: 13px 28px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700; font-size: 11px;
+    letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+    margin-right: 12px; margin-top: 4px;
+  }
+  .sp-cta:hover { opacity: 0.85; transform: translateY(-2px); }
+  .sp-cta-outline {
+    display: inline-block;
+    background: transparent; border: 1px solid var(--gold);
+    color: var(--gold); padding: 13px 28px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600; font-size: 11px;
+    letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none; cursor: pointer;
+    transition: all 0.2s; margin-top: 4px;
+  }
+  .sp-cta-outline:hover { background: rgba(201,168,76,0.1); }
+  .sp-highlight-box {
+    background: var(--black-card); border: 1px solid var(--black-border);
+    padding: 28px; margin-bottom: 24px; position: relative;
+  }
+  .sp-highlight-box::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: linear-gradient(180deg, transparent, var(--gold), transparent);
+  }
+  .sp-highlight-box p { font-size: 12px; color: var(--gray); line-height: 1.9; }
+  .sp-highlight-box strong { color: var(--white); }
+  .sp-range-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+  .sp-range-tag {
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold); font-size: 11px; letter-spacing: 1px;
+    padding: 6px 14px; background: rgba(201,168,76,0.05);
+  }
+  @media (max-width: 768px) { .sp-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+  #blog { background: var(--black); }
+  .blog-header { text-align: center; margin-bottom: 56px; }
+  .blog-header .section-desc { margin: 0 auto; }
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+  .blog-card {
+    background: var(--black-card);
+    border: 1px solid var(--black-border);
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: pointer;
+  }
+  .blog-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .blog-card-top {
+    background: linear-gradient(135deg, #1a1500, #0f0f0f);
+    padding: 32px 28px 24px;
+    position: relative; min-height: 130px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    border-bottom: 1px solid var(--black-border);
+  }
+  .blog-card-top::before {
+    content: attr(data-num);
+    position: absolute; top: 18px; right: 22px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 60px; font-weight: 700;
+    color: rgba(201,168,76,0.07); line-height: 1;
+  }
+  .blog-tag {
+    display: inline-block;
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold); font-size: 9px;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 4px 10px; margin-bottom: 12px;
+    width: fit-content;
+  }
+  .blog-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 700;
+    color: var(--white); line-height: 1.3;
+  }
+  .blog-card-body { padding: 24px 28px; }
+  .blog-excerpt {
+    font-size: 12px; color: var(--gray);
+    line-height: 1.9; margin-bottom: 20px;
+  }
+  .blog-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 10px; color: #555; letter-spacing: 1px;
+    text-transform: uppercase; border-top: 1px solid var(--black-border);
+    padding-top: 16px;
+  }
+  .blog-read-more {
+    color: var(--gold); font-size: 10px; letter-spacing: 1.5px;
+    text-transform: uppercase; cursor: pointer;
+    transition: letter-spacing 0.2s;
+  }
+  .blog-card:hover .blog-read-more { letter-spacing: 2.5px; }
+
+  /* Blog Modal */
+  #blog-modal-overlay {
+    position: fixed; inset: 0; z-index: 9997;
+    background: rgba(0,0,0,0.94);
+    display: none; align-items: flex-start; justify-content: center;
+    backdrop-filter: blur(8px);
+    overflow-y: auto; padding: 40px 5%;
+  }
+  #blog-modal-overlay.active { display: flex; }
+  #blog-modal {
+    background: var(--black-card);
+    border: 1px solid var(--black-border);
+    width: 100%; max-width: 720px;
+    padding: 52px 52px 44px;
+    position: relative; margin: auto;
+    animation: slideUp 0.4s cubic-bezier(.16,1,.3,1);
+  }
+  #blog-modal::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .modal-close {
+    position: absolute; top: 18px; right: 22px;
+    background: none; border: none; color: var(--gray);
+    font-size: 22px; cursor: pointer; transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--gold); }
+  .modal-tag {
+    display: inline-block; border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold); font-size: 9px; letter-spacing: 2px;
+    text-transform: uppercase; padding: 4px 10px; margin-bottom: 18px;
+  }
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(26px, 4vw, 38px); font-weight: 700;
+    line-height: 1.2; margin-bottom: 12px;
+  }
+  .modal-meta { font-size: 11px; color: #555; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--black-border); }
+  .modal-body { font-size: 13px; color: #aaa; line-height: 2; }
+  .modal-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--white); margin: 28px 0 10px; }
+  .modal-body p { margin-bottom: 16px; }
+  .modal-body ul { padding-left: 20px; margin-bottom: 16px; }
+  .modal-body ul li { margin-bottom: 8px; color: #999; }
+  .modal-body strong { color: var(--gold); }
+  .modal-cta {
+    margin-top: 36px; padding-top: 28px;
+    border-top: 1px solid var(--black-border);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+
+  @media (max-width: 768px) {
+    #why, #contact { grid-template-columns: 1fr; gap: 36px; }
+    .form-row { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    #blog-modal { padding: 40px 24px 32px; }
+    section { padding: 48px 5%; }
+    #hero { padding: 36px 5% 40px; }
+    h1 { font-size: 36px; }
+    .hero-badge { font-size: 9px; margin-bottom: 16px; padding: 6px 14px; }
+    .hero-sub { font-size: 12px; margin-top: 14px; }
+    .hero-stats { margin-top: 28px; gap: 16px; }
+    .stat-num { font-size: 30px; }
+    .stat-label { font-size: 9px; }
+    .hero-cta { margin-top: 26px; gap: 12px; }
+    .cta-primary, .cta-secondary { padding: 13px 24px; font-size: 10px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .blog-grid { grid-template-columns: 1fr; }
+    .why-big { font-size: 60px; }
+    .brands-row { gap: 0; }
+    .brand-item { padding: 14px 18px; font-size: 15px; }
+    .clients-grid { gap: 12px; }
+    .client-card { min-width: 140px; padding: 20px 18px; }
+    footer { flex-direction: column; text-align: center; gap: 8px; padding: 22px 5%; }
+    .footer-copy { font-size: 10px; line-height: 1.9; }
+    .call-strip { font-size: 11px; padding: 10px 5%; }
+    .sp-grid { grid-template-columns: 1fr; gap: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN MODAL ===== -->
+<div id="login-overlay">
+  <div id="login-box">
+    <button class="login-close" onclick="closeLogin()">✕</button>
+    <div class="login-title">Admin Login</div>
+    <div class="login-sub">Shubham Generator Services</div>
+    <div class="login-field"><input type="text" id="l-user" placeholder="Username" /></div>
+    <div class="login-field"><input type="password" id="l-pass" placeholder="Password" /></div>
+    <button class="login-submit" onclick="doLogin()">Login to Dashboard</button>
+    <div id="login-error">Invalid credentials. Please try again.</div>
+  </div>
+</div>
+
+<!-- ===== WHATSAPP FLOAT ===== -->
+<div id="wa-float">
+  <div class="wa-tooltip">Chat on WhatsApp ⚡</div>
+  <a class="wa-btn" href="https://wa.me/919811929504?text=Hello%2C%20I%20need%20DG%20Genset%20services." target="_blank">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="34" height="34">
+      <!-- Speech bubble body -->
+      <path fill="#fff" d="M24 6C13.507 6 5 14.507 5 25c0 3.9 1.12 7.54 3.06 10.6L5 43l7.7-2.02A18.94 18.94 0 0024 44c10.493 0 19-8.507 19-19S34.493 6 24 6z"/>
+      <!-- Inner teal fill -->
+      <path fill="url(#wabGrad)" d="M24 8.5C14.887 8.5 7.5 15.887 7.5 25c0 3.47.997 6.71 2.72 9.43l.38.6-1.62 5.93 6.1-1.6.58.34A16.44 16.44 0 0024 41.5c9.113 0 16.5-7.387 16.5-16.5S33.113 8.5 24 8.5z"/>
+      <defs>
+        <linearGradient id="wabGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#60ef90"/>
+          <stop offset="50%" stop-color="#25D366"/>
+          <stop offset="100%" stop-color="#1aab52"/>
+        </linearGradient>
+      </defs>
+      <!-- Phone handset icon in white -->
+      <path fill="#fff" d="M31.5 28.1c-.35-1.05-2.05-1.98-2.05-1.98s-.57-.34-.94-.22c-.37.11-1.45 1.33-1.78 1.42-.33.1-.67.06-1.59-.4-.92-.45-2.92-2.92-2.92-2.92s-1.49-1.73-1.73-2.7c-.11-.45.03-.75.28-1.04.25-.3.85-.92.9-1.25.06-.33-.17-.96-.17-.96s-.83-2.07-1.19-2.88c-.34-.79-.72-.81-.99-.82-.23-.01-.49-.01-.75-.01s-.69.1-1.05.52c-.36.41-1.38 1.35-1.38 3.26 0 1.91 1.41 3.75 1.61 4.01.2.26 2.72 4.36 6.71 5.94 3.95 1.56 3.95 1.04 4.66.97.71-.07 2.28-.93 2.6-1.83.32-.89.32-1.66.22-1.82z"/>
+      <!-- Business badge circle -->
+      <circle fill="#1aab52" cx="37" cy="37" r="7" stroke="#fff" stroke-width="1.5"/>
+      <!-- Briefcase icon -->
+      <rect fill="#fff" x="33.5" y="36" width="7" height="5" rx="1"/>
+      <path fill="#1aab52" d="M35.5 36v-1.5a.5.5 0 01.5-.5h2a.5.5 0 01.5.5V36"/>
+      <line x1="37" y1="36" x2="37" y2="41" stroke="#1aab52" stroke-width="1"/>
+      <line x1="33.5" y1="38.5" x2="40.5" y2="38.5" stroke="#1aab52" stroke-width="0.8"/>
+    </svg>
+  </a>
+</div>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <div class="nav-logo">Shubham Generator Services<span>DG Genset Specialists · Gurugram</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#brands">Brands</a></li>
+    <li><a href="#salepurchase">Buy & Sell</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="login-btn" onclick="openLogin()">Admin Login</button>
+</nav>
+
+<!-- ===== CALL STRIP ===== -->
+<div class="call-strip" style="margin-top:70px;">
+  📞 Call / WhatsApp Us Now: <a href="tel:+919811929504">+91 98119 29504</a> &nbsp;|&nbsp; 24×7 Emergency Support Available
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-badge">Gurugram's Premier Genset Specialists</div>
+  <h1>Power That Never<br><em>Fails You</em></h1>
+  <p class="hero-sub">Expert DG Genset installation, AMC, repair & rental services. Trusted by 500+ businesses across Gurugram for 25+ years of uninterrupted power solutions.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">25+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Clients Served</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Support</div>
+    </div>
+  </div>
+  <div class="hero-cta">
+    <a href="#contact" class="cta-primary">Get a Free Quote</a>
+    <a href="#services" class="cta-secondary">Our Services</a>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="services-header">
+    <div class="section-label">What We Do</div>
+    <div class="section-title">Complete DG Genset Solutions</div>
+    <div class="section-desc">From supply and installation to AMC and emergency repair — we handle every aspect of your power backup needs with unmatched expertise.</div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">⚡</div>
+      <div class="service-name">DG Genset Supply & Installation</div>
+      <div class="service-desc">Supply and professional installation of diesel generator sets from 15 KVA to 250 KVA. Turnkey project execution with panel and cabling.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔧</div>
+      <div class="service-name">Annual Maintenance Contract</div>
+      <div class="service-desc">Comprehensive AMC plans for hassle-free operations. Scheduled servicing, preventive maintenance & priority breakdown support.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🛠</div>
+      <div class="service-name">Breakdown & Repair Services</div>
+      <div class="service-desc">24×7 emergency repair services. Rapid response team deployed to minimise downtime for industries, hospitals, and commercial setups.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏭</div>
+      <div class="service-name">Genset Rental & Hire</div>
+      <div class="service-desc">Short-term and long-term genset rental for events, construction sites, and temporary power requirements. Flexible hire plans available.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔋</div>
+      <div class="service-name">Load Bank Testing</div>
+      <div class="service-desc">Professional load bank testing to verify genset capacity, reliability, and performance before critical deployments and handovers.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📋</div>
+      <div class="service-name">Overhaul & Refurbishment</div>
+      <div class="service-desc">Complete overhaul of old and aging generator sets. Engine rebuilding, alternator rewinding, panel upgrades, and performance restoration.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💰</div>
+      <div class="service-name">Sale & Purchase of DG Gensets</div>
+      <div class="service-desc">Buy or sell new, used, and refurbished DG gensets across all KVA ranges. We help you get the best value whether you're upgrading, downsizing, or investing in a quality second-hand unit.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔩</div>
+      <div class="service-name">PNG Kit Installation</div>
+      <div class="service-desc">Professional installation of PNG (Piped Natural Gas) kits on DG gensets. Convert your diesel generator to run on natural gas for cleaner, more cost-effective and eco-friendly power generation.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚙️</div>
+      <div class="service-name">RECD Kit Installation</div>
+      <div class="service-desc">Supply and installation of RECD (Retrofit Emission Control Device) kits on diesel generators as per CPCB & NGT norms. Ensure your genset is fully compliant with the latest emission regulations in NCR.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY US ===== -->
+<section id="why">
+  <div>
+    <div class="section-label">Why Choose Us</div>
+    <div class="section-title">25 Years of Power.<br>Zero Compromises.</div>
+    <div class="section-desc">Shubham Generator Services has been the backbone of power reliability for businesses across Gurugram and the NCR region.</div>
+    <ul class="why-list">
+      <li><span class="why-check">◆</span> Over 25 years of specialised DG Genset expertise in the Gurugram region.</li>
+      <li><span class="why-check">◆</span> 500+ satisfied clients including factories, hospitals, malls, and housing societies.</li>
+      <li><span class="why-check">◆</span> Factory-trained and certified technicians for all major brands.</li>
+      <li><span class="why-check">◆</span> 24×7 emergency breakdown support with rapid response teams.</li>
+      <li><span class="why-check">◆</span> Genuine spare parts with transparent pricing and no hidden costs.</li>
+      <li><span class="why-check">◆</span> Comprehensive after-sales service and dedicated AMC management.</li>
+    </ul>
+  </div>
+  <div class="why-visual">
+    <div class="why-big">25+</div>
+    <div class="why-big-label">Years of Excellence</div>
+    <div class="why-divider"></div>
+    <div class="why-quote">"Trusted power partner for over two decades across Gurugram & NCR"</div>
+  </div>
+</section>
+
+<!-- ===== BRANDS ===== -->
+<section id="brands">
+  <div class="section-label">Brands We Service</div>
+  <div class="section-title">Authorised Across All Major Genset Brands</div>
+  <div class="brands-row">
+    <div class="brand-item">Cummins</div>
+    <div class="brand-item">Kirloskar</div>
+    <div class="brand-item">Mahindra</div>
+    <div class="brand-item">Greaves</div>
+    <div class="brand-item">Caterpillar</div>
+    <div class="brand-item">Perkins</div>
+    <div class="brand-item">Kohler</div>
+    <div class="brand-item">Jakson</div>
+  </div>
+</section>
+
+<!-- ===== CLIENTS ===== -->
+<section id="clients">
+  <div class="section-label">Our Clients</div>
+  <div class="section-title">Trusted by Leading Organisations</div>
+  <div class="section-desc" style="margin:0 auto;text-align:center;">From banks to educational institutions — here are some of the respected names that trust Shubham Generator Services for their power backup needs.</div>
+  <div class="clients-grid">
+    <div class="client-card">
+      <div class="client-icon">🏦</div>
+      <div class="client-name">Canara Bank</div>
+      <div class="client-type">Banking & Finance</div>
+    </div>
+    <div class="client-card">
+      <div class="client-icon">🏦</div>
+      <div class="client-name">Union Bank of India</div>
+      <div class="client-type">Banking & Finance</div>
+    </div>
+    <div class="client-card">
+      <div class="client-icon">🎓</div>
+      <div class="client-name">Rotary Public School</div>
+      <div class="client-type">Education</div>
+    </div>
+  </div>
+  <div class="clients-note">…and <span>500+ more businesses</span> across Gurugram & NCR</div>
+</section>
+
+<!-- ===== SALE & PURCHASE ===== -->
+<section id="salepurchase">
+  <div class="section-label">Buy & Sell</div>
+  <div class="section-title">Sale & Purchase of DG Gensets</div>
+  <div class="section-desc">Whether you're looking to buy a quality generator or sell your existing one — Shubham Generator Services is your trusted marketplace with 25+ years of expertise.</div>
+
+  <div class="sp-grid">
+
+    <!-- BUY SIDE -->
+    <div>
+      <div class="sp-column-title">🛒 Buy a DG Genset</div>
+      <div class="sp-column-desc">We supply new, used, and professionally refurbished diesel generator sets across all major brands and KVA ratings. Every unit we sell is inspected, tested, and backed by our service guarantee.</div>
+
+      <div class="sp-highlight-box">
+        <p><strong>New Gensets</strong> — Direct supply from authorised dealerships for Cummins, Kirloskar, Mahindra, Greaves & more. Competitive pricing with turnkey installation.</p>
+      </div>
+      <div class="sp-highlight-box">
+        <p><strong>Used & Refurbished Gensets</strong> — Thoroughly overhauled second-hand units at 40–60% of new cost. Full service history, load-tested, and ready to deploy.</p>
+      </div>
+
+      <div class="sp-range-row">
+        <span class="sp-range-tag">15 KVA</span>
+        <span class="sp-range-tag">25 KVA</span>
+        <span class="sp-range-tag">40 KVA</span>
+        <span class="sp-range-tag">62.5 KVA</span>
+        <span class="sp-range-tag">82.5 KVA</span>
+        <span class="sp-range-tag">125 KVA</span>
+        <span class="sp-range-tag">160 KVA</span>
+        <span class="sp-range-tag">250 KVA</span>
+      </div>
+
+      <ul class="sp-list">
+        <li><span class="sp-dot">◆</span> All major brands available — new & used stock</li>
+        <li><span class="sp-dot">◆</span> Load testing and inspection before delivery</li>
+        <li><span class="sp-dot">◆</span> Turnkey installation included on request</li>
+        <li><span class="sp-dot">◆</span> AMC available from day one of purchase</li>
+        <li><span class="sp-dot">◆</span> Flexible payment options for bulk buyers</li>
+      </ul>
+
+      <a href="https://wa.me/919811929504?text=I+am+interested+in+buying+a+DG+Genset.+Please+share+available+stock." target="_blank" class="sp-cta">Enquire to Buy ⚡</a>
+      <a href="tel:+919811929504" class="sp-cta-outline">📞 Call Us</a>
+    </div>
+
+    <!-- SELL SIDE -->
+    <div>
+      <div class="sp-column-title">💰 Sell Your DG Genset</div>
+      <div class="sp-column-desc">Have an old, idle, or surplus generator? We offer the best market value for used gensets across all brands and conditions. Quick assessment, fair pricing, and hassle-free pickup.</div>
+
+      <div class="sp-highlight-box">
+        <p><strong>Why sell through us?</strong> With 500+ clients and active buyers across Gurugram & NCR, we have an established network to find the right buyer quickly — so you get paid faster at a fair price.</p>
+      </div>
+      <div class="sp-highlight-box">
+        <p><strong>All conditions accepted</strong> — Whether your genset is running perfectly, needs repair, or is completely non-functional, we assess and make an offer. No genset is too old or too damaged.</p>
+      </div>
+
+      <ul class="sp-list">
+        <li><span class="sp-dot">◆</span> Free on-site inspection and valuation in Gurugram & NCR</li>
+        <li><span class="sp-dot">◆</span> Best market price — we buy directly, no middlemen</li>
+        <li><span class="sp-dot">◆</span> All brands and KVA ratings considered</li>
+        <li><span class="sp-dot">◆</span> Running, non-running, and scrap gensets accepted</li>
+        <li><span class="sp-dot">◆</span> Fast payment and free dismantling & pickup</li>
+      </ul>
+
+      <a href="https://wa.me/919811929504?text=I+want+to+sell+my+DG+Genset.+Please+arrange+an+inspection." target="_blank" class="sp-cta">Get a Free Valuation ⚡</a>
+      <a href="tel:+919811929504" class="sp-cta-outline">📞 Call Us</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div>
+    <div class="section-label">Get In Touch</div>
+    <div class="section-title">Request a Free Quote</div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-field"><input type="text" id="c-name" placeholder="Full Name *" /></div>
+        <div class="form-field"><input type="tel" id="c-phone" placeholder="Phone *" /></div>
+      </div>
+      <div class="form-field"><input type="email" id="c-email" placeholder="Email Address *" /></div>
+      <div class="form-field"><input type="text" id="c-service" placeholder="Service Required (e.g. AMC, Installation)" /></div>
+      <div class="form-field"><textarea id="c-msg" placeholder="Describe your requirement…"></textarea></div>
+      <button class="submit-btn" onclick="submitContact()">Send Enquiry ⚡</button>
+    </div>
+  </div>
+  <div class="contact-info">
+    <div class="section-label">Contact Details</div>
+    <div class="section-title">We're Always On</div>
+    <div class="section-desc">Our team is ready to assist with any power backup requirement — small or large. Reach out today for a free consultation.</div>
+    <div style="height:28px"></div>
+    <div class="contact-detail">
+      <div class="contact-icon">📧</div>
+      <div class="contact-text"><strong>Email Us</strong><a href="mailto:infogurugramdg@gmail.com" style="color:var(--gold);text-decoration:none;">infogurugramdg@gmail.com</a><br><span style="font-size:11px;color:#555;">We respond within 24 hours</span></div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-icon">📞</div>
+      <div class="contact-text"><strong>Phone / WhatsApp</strong><a href="tel:+919811929504" style="color:var(--gold);text-decoration:none;">+91 98119 29504</a><br><a href="https://wa.me/919811929504?text=Hello%2C%20I%20need%20DG%20Genset%20services." target="_blank" style="color:var(--gray);font-size:11px;text-decoration:none;">💬 Click to WhatsApp</a></div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-icon">📍</div>
+      <div class="contact-text"><strong>Location</strong>Gurugram, Haryana, India<br>Serving entire NCR Region</div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-icon">⚡</div>
+      <div class="contact-text"><strong>Emergency Support</strong>24 × 7 Breakdown Assistance<br>Rapid Response Guaranteed</div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-icon">🏆</div>
+      <div class="contact-text"><strong>Experience</strong>25+ Years in DG Genset Services<br>500+ Clients Across NCR</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BLOG MODAL ===== -->
+<div id="blog-modal-overlay">
+  <div id="blog-modal">
+    <button class="modal-close" onclick="closeBlog()">✕</button>
+    <div id="modal-tag" class="modal-tag"></div>
+    <div id="modal-title" class="modal-title"></div>
+    <div id="modal-meta" class="modal-meta"></div>
+    <div id="modal-body" class="modal-body"></div>
+    <div class="modal-cta">
+      <a href="#contact" class="cta-primary" onclick="closeBlog()" style="font-size:11px;padding:12px 28px;">Get Free Consultation ⚡</a>
+      <a href="https://wa.me/919811929504?text=I+read+your+blog+and+need+help+with+my+genset." target="_blank" class="cta-secondary" style="font-size:11px;padding:12px 28px;">💬 WhatsApp Us</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== BLOG ===== -->
+<section id="blog">
+  <div class="blog-header">
+    <div class="section-label">Knowledge Centre</div>
+    <div class="section-title">Genset Tips & Insights</div>
+    <div class="section-desc">Expert articles from our 25+ years of experience in DG Genset services across Gurugram and NCR.</div>
+  </div>
+  <div class="blog-grid">
+
+    <div class="blog-card" onclick="openBlog(0)">
+      <div class="blog-card-top" data-num="01">
+        <div class="blog-tag">Maintenance</div>
+        <div class="blog-card-title">5 Signs Your DG Genset Needs Immediate Servicing</div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-excerpt">Ignoring early warning signs of a failing generator can lead to costly breakdowns at the worst possible time. Learn the five critical red flags every business owner should know.</div>
+        <div class="blog-meta">
+          <span>8 min read · Maintenance</span>
+          <span class="blog-read-more">Read More →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="blog-card" onclick="openBlog(1)">
+      <div class="blog-card-top" data-num="02">
+        <div class="blog-tag">AMC Guide</div>
+        <div class="blog-card-title">Why an AMC is the Smartest Investment for Your Business Generator</div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-excerpt">A one-time purchase is never truly complete without a solid maintenance plan. Discover why hundreds of NCR businesses trust AMC contracts to keep their power running 24×7.</div>
+        <div class="blog-meta">
+          <span>6 min read · AMC</span>
+          <span class="blog-read-more">Read More →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="blog-card" onclick="openBlog(2)">
+      <div class="blog-card-top" data-num="03">
+        <div class="blog-tag">Buying Guide</div>
+        <div class="blog-card-title">How to Choose the Right KVA Generator for Your Business</div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-excerpt">Buying the wrong size generator is a costly mistake. Our experts break down exactly how to calculate your load requirement and pick the perfect KVA rating for your setup.</div>
+        <div class="blog-meta">
+          <span>10 min read · Buying Guide</span>
+          <span class="blog-read-more">Read More →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="blog-card" onclick="openBlog(3)">
+      <div class="blog-card-top" data-num="04">
+        <div class="blog-tag">Diesel Tips</div>
+        <div class="blog-card-title">Diesel Quality & Your Generator: What You Must Know</div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-excerpt">Poor quality diesel is one of the leading causes of premature genset failure in India. Here's how fuel quality affects performance and what you can do about it.</div>
+        <div class="blog-meta">
+          <span>5 min read · Fuel & Performance</span>
+          <span class="blog-read-more">Read More →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="blog-card" onclick="openBlog(4)">
+      <div class="blog-card-top" data-num="05">
+        <div class="blog-tag">Troubleshooting</div>
+        <div class="blog-card-title">Generator Won't Start? Here Are the Most Common Reasons</div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-excerpt">A generator that refuses to start during a power cut is every business owner's nightmare. Walk through our step-by-step diagnostic checklist before calling a technician.</div>
+        <div class="blog-meta">
+          <span>7 min read · Troubleshooting</span>
+          <span class="blog-read-more">Read More →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="blog-card" onclick="openBlog(5)">
+      <div class="blog-card-top" data-num="06">
+        <div class="blog-tag">Industry Insight</div>
+        <div class="blog-card-title">Genset Rental vs Ownership: Which Makes More Sense in 2026?</div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-excerpt">With rising equipment costs and evolving business needs, many Gurugram companies are rethinking whether to buy or rent a generator. We break down the pros and cons of both.</div>
+        <div class="blog-meta">
+          <span>9 min read · Industry</span>
+          <span class="blog-read-more">Read More →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="blog-card" onclick="openBlog(6)">
+      <div class="blog-card-top" data-num="07">
+        <div class="blog-tag">PNG Kit</div>
+        <div class="blog-card-title">PNG Kit for DG Gensets: Save Fuel, Cut Costs & Go Greener</div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-excerpt">Piped Natural Gas kits are transforming how businesses in Gurugram power their generators. Find out how a PNG kit works, how much you can save, and whether your genset qualifies.</div>
+        <div class="blog-meta">
+          <span>7 min read · PNG Kit</span>
+          <span class="blog-read-more">Read More →</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="blog-card" onclick="openBlog(7)">
+      <div class="blog-card-top" data-num="08">
+        <div class="blog-tag">RECD Kit</div>
+        <div class="blog-card-title">RECD Kit: Is Your Generator NCR-Compliant? Here's What You Need to Know</div>
+      </div>
+      <div class="blog-card-body">
+        <div class="blog-excerpt">The NGT and CPCB have made RECD kits mandatory for diesel generators in NCR. Non-compliance can lead to heavy fines and shutdowns. Here's everything you need to know to stay legal.</div>
+        <div class="blog-meta">
+          <span>6 min read · RECD Kit</span>
+          <span class="blog-read-more">Read More →</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== LEADS PANEL ===== -->
+<div id="leads-panel">
+  <div class="leads-header">
+    <div>
+      <div class="section-label">Admin Dashboard</div>
+      <div class="section-title" style="font-size:28px">Captured Leads</div>
+    </div>
+    <button class="logout-btn" onclick="doLogout()">Logout</button>
+  </div>
+  <div class="leads-table-wrap">
+    <table id="leads-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Email</th>
+          <th>Service</th>
+          <th>Message</th>
+          <th>Source</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody id="leads-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-logo">⚡ Shubham Generator Services</div>
+  <div class="footer-copy">📞 <a href="tel:+919811929504" style="color:var(--gold);text-decoration:none;">+91 98119 29504</a> &nbsp;<span class="footer-line">|</span>&nbsp; 📧 <a href="mailto:infogurugramdg@gmail.com" style="color:var(--gold);text-decoration:none;">infogurugramdg@gmail.com</a> &nbsp;<span class="footer-line">|</span>&nbsp; Gurugram, Haryana &nbsp;<span class="footer-line">|</span>&nbsp; © 2026 Shubham Generator Services</div>
+</footer>
+
+<script>
+  let leads = JSON.parse(localStorage.getItem('sgs_leads') || '[]');
+  let isLoggedIn = false;
+
+  function saveLead(obj) {
+    obj.time = new Date().toLocaleString('en-IN');
+    obj.id = leads.length + 1;
+    leads.push(obj);
+    localStorage.setItem('sgs_leads', JSON.stringify(leads));
+  }
+
+  // CONTACT FORM
+  function submitContact() {
+    const name = document.getElementById('c-name').value.trim();
+    const phone = document.getElementById('c-phone').value.trim();
+    const email = document.getElementById('c-email').value.trim();
+    const service = document.getElementById('c-service').value.trim();
+    const message = document.getElementById('c-msg').value.trim();
+    if (!name || !phone) { alert('Please fill in required fields.'); return; }
+    saveLead({ name, phone, email, service: service || '-', message: message || '-', source: 'Contact Form' });
+    alert('Thank you! We will get back to you shortly.');
+    ['c-name','c-phone','c-email','c-service','c-msg'].forEach(id => document.getElementById(id).value = '');
+  }
+
+  // LOGIN
+  function openLogin() { document.getElementById('login-overlay').classList.add('active'); }
+  function closeLogin() {
+    document.getElementById('login-overlay').classList.remove('active');
+    document.getElementById('login-error').style.display = 'none';
+  }
+  function doLogin() {
+    const user = document.getElementById('l-user').value.trim();
+    const pass = document.getElementById('l-pass').value.trim();
+    if (user === 'admin_sgs' && pass === 'DG#Power2026') {
+      isLoggedIn = true;
+      closeLogin();
+      showLeadsPanel();
+    } else {
+      document.getElementById('login-error').style.display = 'block';
+    }
+  }
+  function doLogout() {
+    isLoggedIn = false;
+    document.getElementById('leads-panel').classList.remove('visible');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.getElementById('l-pass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+  // LEADS PANEL
+  function showLeadsPanel() {
+    const panel = document.getElementById('leads-panel');
+    panel.classList.add('visible');
+    const body = document.getElementById('leads-body');
+    leads = JSON.parse(localStorage.getItem('sgs_leads') || '[]');
+    if (leads.length === 0) {
+      body.innerHTML = '<tr><td colspan="8" class="no-leads">No leads captured yet.</td></tr>';
+    } else {
+      body.innerHTML = leads.slice().reverse().map((l, i) => `
+        <tr>
+          <td>${leads.length - i}</td>
+          <td>${l.name}</td>
+          <td>${l.phone}</td>
+          <td>${l.email || '-'}</td>
+          <td>${l.service}</td>
+          <td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${l.message}</td>
+          <td><span class="badge-new">${l.source}</span></td>
+          <td>${l.time}</td>
+        </tr>
+      `).join('');
+    }
+    setTimeout(() => panel.scrollIntoView({ behavior: 'smooth' }), 100);
+  }
+
+  // BLOG DATA & FUNCTIONS
+  const blogs = [
+    {
+      tag: "Maintenance",
+      title: "5 Signs Your DG Genset Needs Immediate Servicing",
+      meta: "By Shubham Generator Services · Gurugram · 8 min read",
+      body: `<p>In Gurugram's demanding industrial and commercial environment, your DG genset is your lifeline during power cuts. But like any heavy machinery, it sends out warning signals well before a catastrophic failure. Ignoring these signs can mean the difference between a quick fix and a full engine overhaul.</p><h3>1. Unusual Smoke from the Exhaust</h3><p>Healthy generators produce little to no visible exhaust smoke. <strong>Black smoke</strong> usually means the engine is burning too much fuel — often caused by a clogged air filter or injector problems. <strong>White smoke</strong> indicates coolant entering the combustion chamber, a serious sign of head gasket failure. <strong>Blue smoke</strong> means engine oil is being burned, pointing to worn piston rings or valve seals. Any coloured smoke is a red flag that demands immediate attention.</p><h3>2. The Generator Takes Longer to Start</h3><p>A well-maintained generator should start within seconds. If yours is cranking for a long time before firing up — or failing to start altogether — it could be a weak battery, faulty starter motor, low fuel pressure, or air in the fuel lines. Don't wait for a complete no-start situation to call your service team.</p><h3>3. Strange Noises During Operation</h3><p>Generators naturally make engine noise, but you should know what normal sounds like for your unit. Watch out for:</p><ul><li><strong>Knocking sounds</strong> — could be low oil pressure or worn bearings</li><li><strong>Rattling</strong> — loose components or mounting bolts</li><li><strong>High-pitched whining</strong> — alternator or cooling fan issues</li><li><strong>Backfiring</strong> — fuel system or timing problems</li></ul><h3>4. Frequent Voltage Fluctuations</h3><p>If the loads connected to your generator are experiencing flickering lights, tripped MCBs, or sensitive equipment shutting down, your genset's AVR (Automatic Voltage Regulator) or alternator windings may be deteriorating. Voltage instability can damage connected equipment worth far more than a simple repair.</p><h3>5. Higher Fuel Consumption Than Usual</h3><p>Track your diesel consumption against load. A sudden increase in fuel use with the same load almost always points to injector fouling, compression loss, or a fuel leak. Our engineers can perform a fuel efficiency audit as part of any service visit.</p><p><strong>Bottom line:</strong> If you notice any of these signs, do not delay. Call us at <strong>+91 98119 29504</strong> for a same-day inspection anywhere in Gurugram.</p>`
+    },
+    {
+      tag: "AMC Guide",
+      title: "Why an AMC is the Smartest Investment for Your Business Generator",
+      meta: "By Shubham Generator Services · Gurugram · 6 min read",
+      body: `<p>An Annual Maintenance Contract (AMC) is often seen as an optional expense. In reality, for any business that depends on uninterrupted power — a factory, hospital, data centre, mall, or housing society — it is one of the smartest financial decisions you can make.</p><h3>What Does an AMC Actually Include?</h3><p>A good AMC from Shubham Generator Services covers scheduled preventive maintenance visits (typically every 250 or 500 running hours), oil and filter replacements, battery checks, cooling system flushes, load testing, and priority emergency response. All labour costs for covered repairs are included.</p><h3>The True Cost of Not Having an AMC</h3><p>Consider this: your generator fails during a summer power cut in Gurugram. The repair cost for an unserviced engine can run anywhere from ₹25,000 to several lakhs depending on the damage. An AMC that costs a fraction of that eliminates this risk entirely.</p><h3>Key Benefits of Our AMC Plans</h3><ul><li><strong>Priority breakdown response</strong> — AMC clients get first call, within 2–4 hours in Gurugram</li><li><strong>Scheduled servicing</strong> — we track your genset's running hours and schedule visits proactively</li><li><strong>Genuine spare parts</strong> — all replacements use OEM or approved parts</li><li><strong>Detailed service reports</strong> — full documentation after every visit for insurance and compliance</li><li><strong>Budget predictability</strong> — fixed annual cost with no surprise repair bills</li></ul><p>Contact us today at <strong>+91 98119 29504</strong> and we'll design a custom AMC plan around your genset's make, age, and usage pattern.</p>`
+    },
+    {
+      tag: "Buying Guide",
+      title: "How to Choose the Right KVA Generator for Your Business",
+      meta: "By Shubham Generator Services · Gurugram · 10 min read",
+      body: `<p>Buying a generator is a significant investment. Buy too small and it will struggle under load, overheat, and fail prematurely. Buy too large and you waste fuel and capital. Getting the sizing right is the single most important decision in the entire process.</p><h3>Step 1: Calculate Your Total Load</h3><p>List every electrical load you want the generator to power. Note the <strong>running wattage</strong> and — critically — the <strong>starting wattage</strong> (motors, ACs, and compressors draw 2–3× their rated power at startup). Add all running loads, then add the single largest starting load separately.</p><h3>Step 2: Apply a Safety Factor</h3><p>Never run a generator at 100% capacity. Size your genset so that your maximum expected load is no more than <strong>70–80% of the rated capacity</strong>. This protects the engine and leaves room for future additions.</p><h3>Step 3: Understand KVA vs KW</h3><p>Generator ratings are in <strong>KVA</strong> (apparent power), but your loads consume <strong>KW</strong> (real power). The difference is the power factor — typically 0.8. So a 100 KVA generator delivers 80 KW of usable power.</p><h3>Step 4: Choose the Right Brand</h3><ul><li><strong>Cummins</strong> — best for heavy industrial use</li><li><strong>Kirloskar</strong> — robust, cost-effective for SMEs</li><li><strong>Mahindra Powerol</strong> — reliable mid-range choice</li><li><strong>Caterpillar / Perkins</strong> — premium mission-critical installations</li></ul><p>Confused about sizing? Call <strong>+91 98119 29504</strong> for a free load assessment from our engineers.</p>`
+    },
+    {
+      tag: "Diesel Tips",
+      title: "Diesel Quality & Your Generator: What You Must Know",
+      meta: "By Shubham Generator Services · Gurugram · 5 min read",
+      body: `<p>After 25 years of servicing generators across Gurugram and NCR, we can say with confidence that <strong>poor quality diesel is the number one cause of premature genset failure</strong> that our clients could have prevented.</p><h3>What Makes Diesel "Bad"?</h3><ul><li><strong>Water contamination</strong> — causes microbial growth, injector corrosion, and white smoke</li><li><strong>Sediment and particulates</strong> — block fuel filters and damage injector nozzles</li><li><strong>Low cetane number</strong> — hard starting, incomplete combustion, black smoke</li><li><strong>Oxidised fuel</strong> — fuel stored more than 6 months without additives forms sludge</li></ul><h3>How to Ensure Good Fuel Quality</h3><p>Source diesel from reputable, high-volume petrol pumps. Use a quality fuel filter with a water separator and check it monthly. If you store large quantities of diesel, add a biocide additive every 6 months and clean the tank annually.</p><h3>Signs of Fuel-Related Problems</h3><p>Excessive black smoke, higher fuel consumption, rough running, or frequent filter blockages all point to fuel quality issues. We carry portable fuel testing kits on our service vehicles for on-site testing.</p><p>Call <strong>+91 98119 29504</strong> for any fuel-related genset concerns in Gurugram.</p>`
+    },
+    {
+      tag: "Troubleshooting",
+      title: "Generator Won't Start? Here Are the Most Common Reasons",
+      meta: "By Shubham Generator Services · Gurugram · 7 min read",
+      body: `<p>The power just went out and your generator won't start. Before you panic, work through this systematic checklist — many no-start situations can be resolved on-site without a technician.</p><h3>Check 1: Battery</h3><p>The battery is the most common reason a generator fails to start. Check the voltage — it should read at least 12.4V. A slow cranking sound or clicking means a weak battery. Check terminals for corrosion too.</p><h3>Check 2: Fuel Level and Fuel System</h3><p>Confirm the fuel level and that the fuel tap is open. Check the fuel filter for blockage. If the tank ran dry recently, bleed the fuel system to remove air locks.</p><h3>Check 3: Engine Oil Level</h3><p>Most modern generators have a low-oil shutdown sensor. Check the dipstick and top up with the correct grade oil if needed — this is a safety feature, not a fault.</p><h3>Check 4: Coolant Level</h3><p>A low coolant level can trigger high-temperature protection. Check the radiator and coolant reservoir when the engine is cold.</p><h3>Check 5: Control Panel Faults</h3><p>Check the panel for fault codes or warning lights — note the code before calling your service team, as it speeds up diagnosis significantly. Do not bypass safety systems.</p><p>Our emergency team covers all of Gurugram and NCR 24×7. Call <strong>+91 98119 29504</strong> any time.</p>`
+    },
+    {
+      tag: "Industry Insight",
+      title: "Genset Rental vs Ownership: Which Makes More Sense in 2026?",
+      meta: "By Shubham Generator Services · Gurugram · 9 min read",
+      body: `<p>The question of whether to buy or rent a generator is one we get asked regularly. In 2026, with equipment costs rising and business needs increasingly variable, the answer is more nuanced than ever.</p><h3>When Ownership Makes More Sense</h3><p>If your business has a <strong>consistent, year-round power backup requirement</strong>, ownership almost always wins financially over a 5–7 year horizon. You build an asset on your books and have full control over maintenance. Ideal for factories, hospitals, data centres, and large housing societies.</p><h3>When Rental Makes More Sense</h3><ul><li><strong>Temporary requirements</strong> — construction sites, events, project sites</li><li><strong>Seasonal demand spikes</strong> without year-round need</li><li><strong>Capital preservation</strong> — startups and growing businesses</li><li><strong>Zero maintenance responsibility</strong> — our rental gensets come fully maintained with 24×7 support</li></ul><h3>The Hybrid Approach</h3><p>Many Gurugram clients own a base-load generator and call us for rental units during peak demand or planned shutdowns. This gives cost efficiency with flexibility.</p><h3>What About Refurbished Gensets?</h3><p>We overhaul and recondition generators that deliver like-new performance at 40–60% of the cost of new equipment — excellent value for the 25–250 KVA range.</p><p>Call <strong>+91 98119 29504</strong> for an honest recommendation tailored to your requirement.</p>`
+    },
+    {
+      tag: "PNG Kit",
+      title: "PNG Kit for DG Gensets: Save Fuel, Cut Costs & Go Greener",
+      meta: "By Shubham Generator Services · Gurugram · 7 min read",
+      body: `<p>With diesel prices rising every year and environmental regulations tightening across NCR, many businesses in Gurugram are making the smart switch to Piped Natural Gas (PNG) for their generator sets. A PNG kit converts your existing diesel genset into a dual-fuel system — and the benefits are significant.</p><h3>What Is a PNG Kit?</h3><p>A PNG kit is a retrofit fuel conversion system that allows a diesel generator to run on Piped Natural Gas — the same gas supplied to your kitchen or industrial facility through underground pipelines. The generator runs as a <strong>dual-fuel system</strong>, using a combination of gas and a small pilot quantity of diesel for ignition. This dramatically reduces diesel consumption without requiring you to replace your existing genset.</p><h3>Key Benefits of Installing a PNG Kit</h3><ul><li><strong>Fuel cost savings of 30–50%</strong> — PNG is significantly cheaper than diesel on a per-unit-of-energy basis in most parts of NCR</li><li><strong>Lower emissions</strong> — Natural gas burns much cleaner than diesel, producing less particulate matter, NOx, and CO2</li><li><strong>Reduced fuel storage hassle</strong> — No need to store large quantities of diesel on-site or worry about fuel theft</li><li><strong>Longer engine life</strong> — Cleaner combustion means less carbon buildup and reduced engine wear</li><li><strong>NCR compliance ready</strong> — PNG-converted gensets produce significantly lower emissions, helping meet CPCB norms</li></ul><h3>Is Your Genset Compatible?</h3><p>PNG kits can be installed on most diesel generators from 15 KVA to 250 KVA. However, compatibility depends on the engine make, model, and age. Our engineers at Shubham Generator Services conduct a thorough technical assessment before recommending a kit — we never fit a PNG kit on an incompatible engine.</p><h3>What Does the Installation Involve?</h3><p>The installation typically takes one to two days depending on the genset size. It involves fitting a gas-diesel mixing unit, installing a gas solenoid valve, connecting to the PNG supply line, calibrating the fuel ratio, and conducting a full load test. We handle the entire process including the gas line connection coordination.</p><h3>What Is the Payback Period?</h3><p>For a genset running 8–10 hours daily, most businesses recover the full cost of PNG kit installation within 6–12 months through fuel savings alone — after which every hour of operation is pure saving.</p><p>Interested in a PNG kit for your genset in Gurugram? Call us at <strong>+91 98119 29504</strong> for a free site assessment and fuel savings calculation.</p>`
+    },
+    {
+      tag: "RECD Kit",
+      title: "RECD Kit: Is Your Generator NCR-Compliant? Here's What You Need to Know",
+      meta: "By Shubham Generator Services · Gurugram · 6 min read",
+      body: `<p>If you operate a diesel generator in Delhi NCR, you need to be aware of one of the most important regulatory requirements in recent years — the mandatory installation of a <strong>RECD (Retrofit Emission Control Device)</strong> kit. Non-compliance can result in heavy fines, generator shutdown orders, and legal action from the National Green Tribunal (NGT) and Central Pollution Control Board (CPCB).</p><h3>What Is a RECD Kit?</h3><p>A RECD kit is an emission control device that is retrofitted to the exhaust system of a diesel generator. It works by filtering and treating exhaust gases before they are released into the atmosphere, significantly reducing the levels of Particulate Matter (PM), Nitrogen Oxides (NOx), and other harmful pollutants. Think of it as a catalytic converter for your generator.</p><h3>Who Needs a RECD Kit?</h3><p>As per the NGT and CPCB directives, <strong>all diesel generators operating in the NCR region</strong> — including Gurugram, Faridabad, Ghaziabad, and Noida — are required to have a RECD kit installed. This applies to gensets used in commercial establishments, industries, housing societies, hospitals, schools, and offices. There is no exemption based on size or usage frequency.</p><h3>What Happens If You Don't Comply?</h3><ul><li><strong>Heavy financial penalties</strong> from CPCB and state pollution control boards</li><li><strong>Generator shutdown notices</strong> — authorities can seal non-compliant gensets</li><li><strong>Legal notices from NGT</strong> — the tribunal has been actively pursuing violators in NCR</li><li><strong>Reputational damage</strong> — especially for businesses like schools, hospitals, and banks</li></ul><h3>Our RECD Kit Installation Process</h3><p>At Shubham Generator Services, we supply CPCB-approved RECD kits and handle the complete installation on your genset. The process includes a pre-installation inspection, fitting of the emission control unit to the exhaust, sealing and testing for leaks, performance verification under load, and providing you with the compliance documentation you need for your records.</p><h3>How Long Does Installation Take?</h3><p>Most RECD kit installations are completed within a single working day. The genset is back in service the same day with minimal downtime.</p><p>Don't risk a shutdown notice. Call <strong>+91 98119 29504</strong> today to book a RECD kit inspection and installation anywhere in Gurugram and NCR.</p>`
+    }
+  ];
+
+  function openBlog(i) {
+    const b = blogs[i];
+    document.getElementById('modal-tag').textContent = b.tag;
+    document.getElementById('modal-title').textContent = b.title;
+    document.getElementById('modal-meta').textContent = b.meta;
+    document.getElementById('modal-body').innerHTML = b.body;
+    document.getElementById('blog-modal-overlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('blog-modal').scrollTop = 0;
+  }
+  function closeBlog() {
+    document.getElementById('blog-modal-overlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('blog-modal-overlay').addEventListener('click', function(e) {
+    if (e.target === this) closeBlog();
+  });
+</script>
+</body>
+</html>
